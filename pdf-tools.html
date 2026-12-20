@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Tools - SmartTools</title>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f8f9fc;
+ color:#182238;
+}
+header{
+ background:white;
+ padding:20px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #ddd;
+}
+.logo{font-size:25px;font-weight:800;color:#5145d9}
+header a{text-decoration:none;color:#344054}
+.hero{text-align:center;padding:65px 18px 35px}
+h1{font-size:38px;margin-bottom:12px}
+.hero p{color:#778196;font-size:17px}
+.container{max-width:850px;margin:auto;padding:20px}
+.tool{
+ background:white;
+ border:1px solid #e1e4ea;
+ border-radius:20px;
+ padding:25px;
+ margin-bottom:22px;
+}
+h2{font-size:23px}
+p{color:#667085}
+input{
+ display:block;
+ width:100%;
+ padding:14px;
+ margin:15px 0;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:15px;
+}
+button{
+ background:#5145d9;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:14px 20px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 0;
+}
+button:disabled{opacity:.5}
+.result{color:#008653;font-weight:bold;margin-top:15px}
+.note{font-size:13px;color:#777}
+footer{
+ background:#172039;
+ color:white;
+ text-align:center;
+ padding:30px;
+ margin-top:35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ SmartTools</div>
+<a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+<h1>PDF Tools</h1>
+<p>Free online PDF tools. Fast, simple and secure.</p>
+</section>
+
+<main class="container">
+
+<div class="tool">
+<h2>📑 Merge PDF Files</h2>
+<p>Combine multiple PDF files into one document.</p>
+<input type="file" id="mergeFiles" accept="application/pdf" multiple>
+<button onclick="mergePDF()">Merge PDF</button>
+<div id="mergeResult" class="result"></div>
+</div>
+
+<div class="tool">
+<h2>✂️ Split PDF</h2>
+<p>Extract a selected page range into a new PDF.</p>
+<input type="file" id="splitFile" accept="application/pdf">
+<input type="text" id="pageRange" placeholder="Pages e.g. 1-3,5">
+<button onclick="splitPDF()">Split PDF</button>
+<div id="splitResult" class="result"></div>
+</div>
+
+<div class="tool">
+<h2>🗜️ Optimize PDF</h2>
+<p>Re-save your PDF to remove some unnecessary document data. Size reduction is not guaranteed.</p>
+<input type="file" id="compressFile" accept="application/pdf">
+<button onclick="compressPDF()">Optimize PDF</button>
+<div id="compressResult" class="result"></div>
+</div>
+
+<div class="tool">
+<h2>🖼️ PDF to JPG</h2>
+<p>Convert the first page of your PDF into a JPG image.</p>
+<input type="file" id="jpgFile" accept="application/pdf">
+<button onclick="pdfToJPG()">Convert to JPG</button>
+<div id="jpgResult" class="result"></div>
+</div>
+
+<div class="tool">
+<h2>📷 JPG to PDF</h2>
+<p>Convert your images into a PDF document.</p>
+<input type="file" id="imageFiles" accept="image/jpeg,image/png" multiple>
+<button onclick="jpgToPDF()">Convert to PDF</button>
+<div id="imageResult" class="result"></div>
+</div>
+
+</main>
+
+<footer>
+<h2>✦ SmartTools</h2>
+<p>Simple tools for a smarter everyday life.</p>
+© 2026 SmartTools. All rights reserved.
+</footer>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const {PDFDocument}=PDFLib;
+
+function download(bytes,name,type="application/pdf"){
+ const blob=new Blob([bytes],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=name;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+async function mergePDF(){
+ try{
+ const files=[...document.getElementById("mergeFiles").files];
+ if(files.length<2)throw Error("Select at least 2 PDF files.");
+ const merged=await PDFDocument.create();
+ for(const file of files){
+ const doc=await PDFDocument.load(await file.arrayBuffer());
+ const pages=await merged.copyPages(doc,doc.getPageIndices());
+ pages.forEach(p=>merged.addPage(p));
+ }
+ download(await merged.save(),"merged.pdf");
+ document.getElementById("mergeResult").textContent="Success! PDF merged.";
+ }catch(e){alert(e.message)}
+}
+
+async function splitPDF(){
+ try{
+ const file=document.getElementById("splitFile").files[0];
+ const range=document.getElementById("pageRange").value.trim();
+ if(!file||!range)throw Error("Select a PDF and enter page numbers.");
+ const source=await PDFDocument.load(await file.arrayBuffer());
+ const total=source.getPageCount();
+ const indexes=new Set();
+ range.split(",").forEach(part=>{
+ const nums=part.trim().split("-").map(Number);
+ if(nums.length>2||nums.some(n=>!Number.isInteger(n)))throw Error("Invalid page range.");
+ const start=nums[0],end=nums[1]||start;
+ if(start<1||end<start||end>total)throw Error("Page range must be between 1 and "+total);
+ for(let i=start;i<=end;i++)indexes.add(i-1);
+ });
+ const result=await PDFDocument.create();
+ const pages=await result.copyPages(source,[...indexes].sort((a,b)=>a-b));
+ pages.forEach(p=>result.addPage(p));
+ download(await result.save(),"split.pdf");
+ document.getElementById("splitResult").textContent="Success! Selected pages extracted.";
+ }catch(e){alert(e.message)}
+}
+
+async function compressPDF(){
+ try{
+ const file=document.getElementById("compressFile").files[0];
+ if(!file)throw Error("Select a PDF first.");
+ const doc=await PDFDocument.load(await file.arrayBuffer());
+ const bytes=await doc.save({useObjectStreams:true});
+ download(bytes,"optimized.pdf");
+ document.getElementById("compressResult").textContent=
+ "Success! Original: "+(file.size/1024).toFixed(1)+" KB | New: "+(bytes.length/1024).toFixed(1)+" KB";
+ }catch(e){alert(e.message)}
+}
+
+async function pdfToJPG(){
+ try{
+ const file=document.getElementById("jpgFile").files[0];
+ if(!file)throw Error("Select a PDF first.");
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+ const page=await pdf.getPage(1);
+ const viewport=page.getViewport({scale:2});
+ const canvas=document.createElement("canvas");
+ canvas.width=viewport.width;
+ canvas.height=viewport.height;
+ await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.92));
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="page-1.jpg";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ document.getElementById("jpgResult").textContent="Success! First page converted.";
+ }catch(e){alert(e.message)}
+}
+
+async function jpgToPDF(){
+ try{
+ const files=[...document.getElementById("imageFiles").files];
+ if(!files.length)throw Error("Select JPG or PNG images.");
+ const doc=await PDFDocument.create();
+ for(const file of files){
+ const bytes=await file.arrayBuffer();
+ const image=file.type==="image/png"
+ ?await doc.embedPng(bytes)
+ :await doc.embedJpg(bytes);
+ const page=doc.addPage([image.width,image.height]);
+ page.drawImage(image,{x:0,y:0,width:image.width,height:image.height});
+ }
+ download(await doc.save(),"images-to-pdf.pdf");
+ document.getElementById("imageResult").textContent="Success! Images converted to PDF.";
+ }catch(e){alert(e.message)}
+}
+</script>
+
+</body>
+</html>
