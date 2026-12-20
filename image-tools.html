@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Tools - SmartTools</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f8f9fc;color:#182238;line-height:1.6}
+header{background:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e9edf4}
+.logo{font-size:23px;font-weight:800;color:#5141d9}
+header a{color:#344054;text-decoration:none}
+main{max-width:950px;margin:35px auto;padding:20px}
+h1{text-align:center;font-size:32px;margin-bottom:8px}
+.sub{text-align:center;color:#77808f;margin-bottom:30px}
+.card{background:white;border:1px solid #e1e4ec;border-radius:18px;padding:25px;margin-bottom:22px;box-shadow:0 5px 20px #18223808}
+h2{font-size:21px;margin-bottom:12px}
+input,select{width:100%;padding:13px;border:1px solid #d9dce5;border-radius:9px;margin:10px 0;font-size:16px;background:white}
+button{background:#5141d9;color:white;border:0;padding:13px 20px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.5}
+.result{margin-top:15px;color:#16834c;font-weight:bold;overflow-wrap:anywhere}
+.preview{max-width:100%;max-height:300px;display:block;margin:15px auto;border-radius:10px}
+.download{display:inline-block;background:#16834c;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;margin-top:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{text-align:center;background:#14213d;color:white;padding:30px;margin-top:40px}
+@media(max-width:600px){main{padding:12px}.row{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ SmartTools</div>
+<a href="index.html">Home</a>
+</header>
+
+<main>
+<h1>Image Tools</h1>
+<p class="sub">Free online image editing tools. Fast, simple and secure.</p>
+
+<div class="card">
+<h2>📸 Select Your Image</h2>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+<img id="preview" class="preview" hidden>
+<p id="info" class="result"></p>
+</div>
+
+<div class="card">
+<h2>🗜️ Image Compressor</h2>
+<label>Image Quality</label>
+<input type="range" id="quality" min="10" max="100" value="75">
+<p id="qualityText">75% Quality</p>
+<button onclick="process('compress')">Compress Image</button>
+<div id="compressResult" class="result"></div>
+</div>
+
+<div class="card">
+<h2>📏 Image Resizer</h2>
+<div class="row">
+<div><label>Width (px)</label><input type="number" id="width" placeholder="Width"></div>
+<div><label>Height (px)</label><input type="number" id="height" placeholder="Height"></div>
+</div>
+<button onclick="process('resize')">Resize Image</button>
+<div id="resizeResult" class="result"></div>
+</div>
+
+<div class="card">
+<h2>🔄 JPG to PNG Converter</h2>
+<button onclick="process('png')">Convert to PNG</button>
+<div id="pngResult" class="result"></div>
+</div>
+
+<div class="card">
+<h2>🔄 PNG to JPG Converter</h2>
+<button onclick="process('jpg')">Convert to JPG</button>
+<div id="jpgResult" class="result"></div>
+</div>
+</main>
+
+<footer>
+<h2>✦ SmartTools</h2>
+<p>Simple tools for a smarter everyday life.</p>
+<p>© 2026 SmartTools. All rights reserved.</p>
+</footer>
+
+<script>
+let selectedImage=null;
+let originalName="image";
+
+const fileInput=document.getElementById("file");
+const preview=document.getElementById("preview");
+const info=document.getElementById("info");
+
+fileInput.addEventListener("change",()=>{
+const file=fileInput.files[0];
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+alert("Please select a valid image.");
+return;
+}
+
+if(file.size>20*1024*1024){
+alert("Please select an image smaller than 20 MB.");
+fileInput.value="";
+return;
+}
+
+selectedImage=file;
+originalName=file.name.replace(/\.[^/.]+$/,"");
+
+const url=URL.createObjectURL(file);
+preview.src=url;
+preview.hidden=false;
+info.textContent="Original size: "+(file.size/1024).toFixed(2)+" KB";
+
+const img=new Image();
+img.onload=()=>{
+document.getElementById("width").value=img.width;
+document.getElementById("height").value=img.height;
+};
+img.src=url;
+});
+
+document.getElementById("quality").addEventListener("input",e=>{
+document.getElementById("qualityText").textContent=e.target.value+"% Quality";
+});
+
+function process(type){
+if(!selectedImage){
+alert("Please select an image first!");
+return;
+}
+
+const img=new Image();
+const url=URL.createObjectURL(selectedImage);
+
+img.onload=()=>{
+let w=img.width;
+let h=img.height;
+
+if(type==="resize"){
+w=parseInt(document.getElementById("width").value);
+h=parseInt(document.getElementById("height").value);
+
+if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1||w>10000||h>10000){
+URL.revokeObjectURL(url);
+alert("Enter valid dimensions (1 to 10000 pixels).");
+return;
+}
+}
+
+const canvas=document.createElement("canvas");
+canvas.width=w;
+canvas.height=h;
+
+const ctx=canvas.getContext("2d");
+
+if(type==="jpg"){
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,w,h);
+}
+
+ctx.drawImage(img,0,0,w,h);
+
+let mime="image/jpeg";
+let quality=0.75;
+let extension="jpg";
+
+if(type==="png"){
+mime="image/png";
+extension="png";
+}else if(type==="compress"){
+quality=Number(document.getElementById("quality").value)/100;
+}else if(type==="resize"){
+quality=0.9;
+}else if(type==="jpg"){
+quality=0.92;
+}
+
+canvas.toBlob(blob=>{
+URL.revokeObjectURL(url);
+
+if(!blob){
+alert("Image processing failed. Please try another image.");
+return;
+}
+
+const outputURL=URL.createObjectURL(blob);
+const filename=originalName+"-"+type+"."+extension;
+
+const result=document.getElementById(type==="compress"?"compressResult":type==="resize"?"resizeResult":type==="png"?"pngResult":"jpgResult");
+
+const oldPreview=result.querySelector("img");
+if(oldPreview)oldPreview.remove();
+
+result.innerHTML="Success! File size: "+(blob.size/1024).toFixed(2)+" KB";
+
+const link=document.createElement("a");
+link.href=outputURL;
+link.download=filename;
+link.className="download";
+link.textContent="⬇ Download Image";
+result.appendChild(document.createElement("br"));
+result.appendChild(link);
+
+const outputPreview=document.createElement("img");
+outputPreview.src=outputURL;
+outputPreview.className="preview";
+result.appendChild(outputPreview);
+
+},mime,quality);
+};
+
+img.onerror=()=>{
+URL.revokeObjectURL(url);
+alert("Unable to read this image.");
+};
+img.src=url;
+}
+</script>
+</body>
+</html>
