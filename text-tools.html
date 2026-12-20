@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Tools - SmartTools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f8f9fc;color:#182238;line-height:1.6}
+header{background:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.logo{font-size:27px;font-weight:bold;color:#5840d9}
+header a{color:#182238;text-decoration:none;font-size:18px}
+.hero{text-align:center;padding:65px 20px 45px}
+.hero h1{font-size:42px;margin:10px}
+.hero p{font-size:20px;color:#77808e}
+.container{max-width:850px;margin:auto;padding:15px 20px 60px}
+.card{background:white;border:1px solid #ddd;border-radius:28px;padding:35px;margin-bottom:28px;box-shadow:0 3px 10px rgba(0,0,0,.03)}
+.card h2{font-size:27px;margin-top:0}
+textarea,input{width:100%;padding:16px;border:1px solid #ccc;border-radius:14px;font-size:17px;margin:12px 0;font-family:Arial}
+textarea{min-height:150px;resize:vertical}
+button{background:#5840dc;color:white;border:0;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:bold;margin:6px 3px;cursor:pointer}
+button:active{opacity:.8}
+.result{color:#00865d;font-weight:bold;font-size:19px;margin-top:15px;overflow-wrap:anywhere}
+footer{background:#14213e;color:white;text-align:center;padding:45px 15px;font-size:18px}
+@media(max-width:600px){
+.hero h1{font-size:34px}
+.card{padding:25px 20px}
+.card h2{font-size:23px}
+button{margin:5px 2px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ SmartTools</div>
+<a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+<h1>Text Tools</h1>
+<p>Free online text editing tools. Fast, simple and secure.</p>
+</section>
+
+<div class="container">
+
+<div class="card">
+<h2>📝 Word Counter</h2>
+<textarea id="wordText" placeholder="Enter or paste your text here..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
+</div>
+
+<div class="card">
+<h2>🔤 Character Counter</h2>
+<textarea id="charText" placeholder="Enter your text here..." oninput="countChars()"></textarea>
+<div class="result" id="charResult">Characters: 0 | Without spaces: 0</div>
+</div>
+
+<div class="card">
+<h2>🔠 Text Case Converter</h2>
+<textarea id="caseText" placeholder="Enter your text here..."></textarea>
+<button onclick="convertCase('upper')">UPPERCASE</button>
+<button onclick="convertCase('lower')">lowercase</button>
+<button onclick="convertCase('title')">Title Case</button>
+<button onclick="convertCase('sentence')">Sentence Case</button>
+<button onclick="copyText('caseText')">Copy Text</button>
+</div>
+
+<div class="card">
+<h2>🧹 Remove Extra Spaces</h2>
+<textarea id="spaceText" placeholder="Paste text with extra spaces..."></textarea>
+<button onclick="removeSpaces()">Remove Extra Spaces</button>
+<button onclick="copyText('spaceText')">Copy Text</button>
+<div class="result" id="spaceResult"></div>
+</div>
+
+<div class="card">
+<h2>🔄 Reverse Text</h2>
+<textarea id="reverseText" placeholder="Enter text to reverse..."></textarea>
+<button onclick="reverseText()">Reverse Text</button>
+<button onclick="copyText('reverseText')">Copy Text</button>
+</div>
+
+<div class="card">
+<h2>🔎 Find and Replace</h2>
+<textarea id="replaceText" placeholder="Enter your text here..."></textarea>
+<input id="findText" placeholder="Find this word or text">
+<input id="newText" placeholder="Replace with">
+<button onclick="findReplace()">Replace All</button>
+<div class="result" id="replaceResult"></div>
+</div>
+
+<div class="card">
+<h2>📋 Clear Text</h2>
+<textarea id="clearText" placeholder="Enter text here..."></textarea>
+<button onclick="clearText()">Clear All</button>
+<button onclick="copyText('clearText')">Copy Text</button>
+</div>
+
+</div>
+
+<footer>
+<h2>✦ SmartTools</h2>
+<p>Simple tools for a smarter everyday life.</p>
+<p>© 2026 SmartTools. All rights reserved.</p>
+</footer>
+
+<script>
+function countWords(){
+let t=document.getElementById('wordText').value;
+let words=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById('wordResult').textContent=
+'Words: '+words+' | Characters: '+t.length;
+}
+
+function countChars(){
+let t=document.getElementById('charText').value;
+document.getElementById('charResult').textContent=
+'Characters: '+t.length+' | Without spaces: '+t.replace(/\s/g,'').length;
+}
+
+function convertCase(type){
+let el=document.getElementById('caseText');
+let t=el.value;
+if(type==='upper')t=t.toUpperCase();
+if(type==='lower')t=t.toLowerCase();
+if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+if(type==='sentence')t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());
+el.value=t;
+}
+
+function removeSpaces(){
+let el=document.getElementById('spaceText');
+el.value=el.value.replace(/\s+/g,' ').trim();
+document.getElementById('spaceResult').textContent='Extra spaces removed!';
+}
+
+function reverseText(){
+let el=document.getElementById('reverseText');
+el.value=Array.from(el.value).reverse().join('');
+}
+
+function findReplace(){
+let el=document.getElementById('replaceText');
+let find=document.getElementById('findText').value;
+let replacement=document.getElementById('newText').value;
+if(!find){
+document.getElementById('replaceResult').textContent='Please enter text to find.';
+return;
+}
+let parts=el.value.split(find);
+let count=parts.length-1;
+el.value=parts.join(replacement);
+document.getElementById('replaceResult').textContent=
+count+' replacement(s) completed.';
+}
+
+function clearText(){
+document.getElementById('clearText').value='';
+}
+
+function copyText(id){
+let el=document.getElementById(id);
+if(!el.value){
+alert('Please enter some text first!');
+return;
+}
+navigator.clipboard.writeText(el.value)
+.then(()=>alert('Text copied successfully!'))
+.catch(()=>alert('Copy failed. Please select and copy manually.'));
+}
+</script>
+
+</body>
+</html>
