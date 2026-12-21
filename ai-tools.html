@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SmartTools AI - Free intelligent AI tools for writing, translation, content creation and assistance.">
+<title>SmartTools AI - Intelligent AI Tools</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:#f1f5f9;
+ line-height:1.6;
+ min-height:100vh;
+}
+header{
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #263047;
+ background:#11182b;
+}
+.logo{font-size:23px;font-weight:bold;color:#fff}
+.logo span{color:#38bdf8}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:18px}
+nav a:hover{color:#38bdf8}
+.hero{
+ text-align:center;
+ padding:55px 18px 35px;
+}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#aab6ca;max-width:650px;margin:auto}
+.container{width:92%;max-width:1050px;margin:auto}
+.section-title{font-size:23px;margin:25px 0 18px}
+.tools{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.tool{
+ background:#151e32;
+ border:1px solid #293650;
+ border-radius:13px;
+ padding:20px;
+ cursor:pointer;
+ transition:.2s;
+}
+.tool:hover,.tool.active{
+ border-color:#38bdf8;
+ background:#192a43;
+ transform:translateY(-2px);
+}
+.tool .emoji{font-size:29px;margin-bottom:8px}
+.tool h3{font-size:17px;margin-bottom:5px}
+.tool p{font-size:13px;color:#aab6ca}
+.workspace{
+ margin:30px 0 50px;
+ padding:24px;
+ background:#151e32;
+ border:1px solid #293650;
+ border-radius:16px;
+}
+.workspace h2{font-size:23px;margin-bottom:6px}
+.subtitle{color:#aab6ca;font-size:14px;margin-bottom:18px}
+label{display:block;margin:14px 0 7px;font-weight:bold}
+select,textarea,input{
+ width:100%;
+ background:#0d1527;
+ color:white;
+ border:1px solid #35435c;
+ border-radius:9px;
+ padding:13px;
+ font-size:15px;
+ outline:none;
+}
+textarea{min-height:135px;resize:vertical}
+select:focus,textarea:focus{border-color:#38bdf8}
+button{
+ border:0;
+ border-radius:9px;
+ padding:13px 20px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+}
+.generate{
+ background:#0284c7;
+ color:white;
+ width:100%;
+ margin-top:17px;
+}
+.generate:hover{background:#0369a1}
+.result{
+ display:none;
+ margin-top:22px;
+ background:#0d1527;
+ border:1px solid #35435c;
+ padding:18px;
+ border-radius:10px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.result h3{color:#38bdf8;margin-bottom:10px}
+.copy{
+ background:#263650;
+ color:white;
+ margin-top:12px;
+ padding:9px 15px;
+}
+.status{font-size:13px;color:#94a3b8;margin-top:12px}
+.chat-samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{
+ background:#263650;
+ color:#dbeafe;
+ padding:8px 12px;
+ font-size:12px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ border-top:1px solid #263047;
+ color:#94a3b8;
+ font-size:13px;
+}
+@media(max-width:600px){
+ .hero h1{font-size:29px}
+ header{padding:15px 4%}
+ nav a{margin-left:8px;font-size:13px}
+ .workspace{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SmartTools <span>AI</span></div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="#tools">AI Tools</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Your Smart <span>AI Assistant</span></h1>
+ <p>Powerful AI tools for writing, creating, translating and solving everyday problems. All in one place.</p>
+</section>
+
+<main class="container">
+
+ <h2 class="section-title" id="tools">Explore AI Tools</h2>
+
+ <div class="tools">
+
+  <div class="tool active" data-task="writing" data-name="AI Writing Assistant">
+   <div class="emoji">✍️</div>
+   <h3>AI Writing Assistant</h3>
+   <p>Write emails, articles, letters and professional content.</p>
+  </div>
+
+  <div class="tool" data-task="content" data-name="AI Content Creator">
+   <div class="emoji">🚀</div>
+   <h3>AI Content Creator</h3>
+   <p>Create creative ideas and engaging social content.</p>
+  </div>
+
+  <div class="tool" data-task="reply" data-name="Smart Reply Generator">
+   <div class="emoji">💬</div>
+   <h3>Smart Reply</h3>
+   <p>Generate natural and helpful replies to messages.</p>
+  </div>
+
+  <div class="tool" data-task="translate" data-name="AI Translator">
+   <div class="emoji">🌍</div>
+   <h3>AI Translator</h3>
+   <p>Translate between English, Urdu, Roman Urdu and Arabic.</p>
+  </div>
+
+  <div class="tool" data-task="life" data-name="AI Life Assistant">
+   <div class="emoji">🧠</div>
+   <h3>AI Life Assistant</h3>
+   <p>Get guidance, explanations and everyday solutions.</p>
+  </div>
+
+  <div class="tool" data-task="chat" data-name="AI Chat Assistant">
+   <div class="emoji">🤖</div>
+   <h3>AI Chat Assistant</h3>
+   <p>Chat with your multilingual intelligent assistant.</p>
+  </div>
+
+ </div>
+
+ <section class="workspace">
+  <h2 id="selectedTitle">✍️ AI Writing Assistant</h2>
+  <p class="subtitle">Choose a tool and enter your request below.</p>
+
+  <label for="language">Response Language</label>
+  <select id="language">
+   <option value="Same language as the user">Automatic / Same as input</option>
+   <option value="English">English</option>
+   <option value="Urdu">Urdu</option>
+   <option value="Roman Urdu">Roman Urdu</option>
+   <option value="Arabic">Arabic</option>
+  </select>
+
+  <label for="prompt">Your Request</label>
+  <textarea id="prompt" placeholder="Write what you want AI to do..."></textarea>
+
+  <div class="chat-samples">
+   <button class="chip" data-prompt="Write a professional email for me.">Email</button>
+   <button class="chip" data-prompt="Give me creative content ideas.">Ideas</button>
+   <button class="chip" data-prompt="Help me solve this problem.">Help me</button>
+  </div>
+
+  <button class="generate" id="generateBtn">✨ Generate with AI</button>
+
+  <div class="status" id="status">Ready to help you.</div>
+
+  <div class="result" id="result">
+   <h3>✨ AI Response</h3>
+   <div id="resultText"></div>
+   <button class="copy" id="copyBtn">Copy Response</button>
+  </div>
+ </section>
+
+</main>
+
+<footer>
+ © 2026 SmartTools AI. All rights reserved.
+</footer>
+
+<script>
+const API_URL = "https://smarttools-ai-api.ariyankhan88088.workers.dev/api/chat";
+
+let currentTask = "writing";
+let currentName = "AI Writing Assistant";
+
+const tools = document.querySelectorAll(".tool");
+const promptBox = document.getElementById("prompt");
+const statusBox = document.getElementById("status");
+const resultBox = document.getElementById("result");
+const resultText = document.getElementById("resultText");
+const generateBtn = document.getElementById("generateBtn");
+
+tools.forEach(tool=>{
+ tool.addEventListener("click",()=>{
+  tools.forEach(t=>t.classList.remove("active"));
+  tool.classList.add("active");
+
+  currentTask=tool.dataset.task;
+  currentName=tool.dataset.name;
+
+  document.getElementById("selectedTitle").textContent =
+   tool.querySelector("h3").textContent;
+
+  resultBox.style.display="none";
+  promptBox.focus();
+ });
+});
+
+document.querySelectorAll(".chip").forEach(chip=>{
+ chip.addEventListener("click",()=>{
+  promptBox.value=chip.dataset.prompt;
+  promptBox.focus();
+ });
+});
+
+generateBtn.addEventListener("click",generateAI);
+
+async function generateAI(){
+ const message=promptBox.value.trim();
+
+ if(!message){
+  statusBox.textContent="Please enter your request first.";
+  promptBox.focus();
+  return;
+ }
+
+ const language=document.getElementById("language").value;
+
+ generateBtn.disabled=true;
+ generateBtn.textContent="⏳ Generating...";
+ statusBox.textContent="AI is thinking. Please wait...";
+ resultBox.style.display="none";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    message:message+"\n\nPlease respond in: "+language,
+    task:currentTask
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.details || data.error || "AI request failed.");
+  }
+
+  resultText.textContent=data.text || "No response generated.";
+  resultBox.style.display="block";
+  statusBox.textContent="✅ Response generated successfully.";
+
+ }catch(error){
+  statusBox.textContent="❌ Error: "+error.message;
+ }finally{
+  generateBtn.disabled=false;
+  generateBtn.textContent="✨ Generate with AI";
+ }
+}
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText(resultText.textContent);
+  document.getElementById("copyBtn").textContent="Copied!";
+  setTimeout(()=>{
+   document.getElementById("copyBtn").textContent="Copy Response";
+  },2000);
+ }catch(error){
+  statusBox.textContent="Unable to copy. Please select the response manually.";
+ }
+});
+</script>
+
+</body>
+</html>
