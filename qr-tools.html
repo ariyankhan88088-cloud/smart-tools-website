@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTools QR Code Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:#f4f6fb;color:#182238;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:25px 10px}
+header h1{font-size:29px;color:#182238}
+header p{color:#718096}
+.card{
+ background:white;padding:24px;
+ border-radius:18px;
+ box-shadow:0 5px 25px #0000000d;
+ margin:20px 0;
+}
+label{display:block;font-weight:bold;margin:17px 0 8px}
+input,textarea,select{
+ width:100%;padding:14px;
+ border:1px solid #ccd3df;
+ border-radius:9px;font-size:16px;
+ background:white;color:#182238;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+ border:0;border-radius:9px;
+ padding:14px 18px;font-size:15px;
+ font-weight:bold;cursor:pointer;
+}
+.primary{background:#5541dc;color:white;width:100%;margin-top:20px}
+.secondary{background:#e9eaff;color:#4435bb;margin:8px 4px 0 0}
+#result{text-align:center;margin-top:25px}
+#qrcode{
+ display:inline-block;background:white;
+ padding:15px;border-radius:12px;
+}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto}
+#download{display:none;background:#16834a;color:white;margin-top:18px}
+.note{font-size:13px;color:#718096;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>⚡ SmartTools QR Generator</h1>
+<p>Create and download QR codes instantly.</p>
+</header>
+
+<div class="card">
+<h2>QR Code Generator</h2>
+
+<label>QR Code Type</label>
+<select id="type" onchange="changeType()">
+<option value="text">Text</option>
+<option value="url">Website URL</option>
+<option value="wifi">Wi-Fi Network</option>
+</select>
+
+<div id="normal">
+<label>Enter Text or Website URL</label>
+<textarea id="content" placeholder="Enter your text or website URL here..."></textarea>
+</div>
+
+<div id="wifi" class="hidden">
+<label>Wi-Fi Network Name (SSID)</label>
+<input id="ssid" placeholder="Enter Wi-Fi name">
+<label>Wi-Fi Password</label>
+<input id="password" placeholder="Enter Wi-Fi password">
+<label>Security</label>
+<select id="security">
+<option value="WPA">WPA/WPA2</option>
+<option value="WEP">WEP</option>
+<option value="nopass">No Password</option>
+</select>
+</div>
+
+<label>QR Code Size</label>
+<select id="size">
+<option value="180">Small</option>
+<option value="240" selected>Medium</option>
+<option value="320">Large</option>
+</select>
+
+<button class="primary" onclick="generateQR()">Generate QR Code</button>
+
+<div id="result">
+<div id="qrcode"></div>
+<br>
+<button id="download" onclick="downloadQR()">⬇ Download PNG</button>
+</div>
+<p class="note">Your QR code is generated in your browser.</p>
+</div>
+</div>
+
+<script>
+let qr=null;
+
+function changeType(){
+ const type=document.getElementById('type').value;
+ document.getElementById('wifi').classList.toggle('hidden',type!=='wifi');
+ document.getElementById('normal').classList.toggle('hidden',type==='wifi');
+ document.getElementById('qrcode').innerHTML='';
+ document.getElementById('download').style.display='none';
+}
+
+function generateQR(){
+ const type=document.getElementById('type').value;
+ let data='';
+
+ if(type==='wifi'){
+  const ssid=document.getElementById('ssid').value.trim();
+  const password=document.getElementById('password').value;
+  const security=document.getElementById('security').value;
+  if(!ssid){alert('Please enter Wi-Fi name');return;}
+  const escapeWifi=s=>s.replace(/([\\;,:"])/g,'\\$1');
+  data='WIFI:T:'+security+';S:'+escapeWifi(ssid)+';P:'+escapeWifi(password)+';;';
+ }else{
+  data=document.getElementById('content').value.trim();
+  if(!data){alert('Please enter text or URL');return;}
+  if(type==='url'&&!/^https?:\/\//i.test(data)){
+   data='https://'+data;
+  }
+ }
+
+ const size=Number(document.getElementById('size').value);
+ const box=document.getElementById('qrcode');
+ box.innerHTML='';
+
+ if(typeof QRCode==='undefined'){
+  alert('QR library could not load. Please check your internet connection.');
+  return;
+ }
+
+ qr=new QRCode(box,{
+  text:data,
+  width:size,
+  height:size,
+  colorDark:'#111827',
+  colorLight:'#ffffff',
+  correctLevel:QRCode.CorrectLevel.H
+ });
+
+ document.getElementById('download').style.display='inline-block';
+}
+
+function downloadQR(){
+ const box=document.getElementById('qrcode');
+ const canvas=box.querySelector('canvas');
+ const img=box.querySelector('img');
+ let url='';
+
+ if(canvas)url=canvas.toDataURL('image/png');
+ else if(img)url=img.src;
+ else return;
+
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='SmartTools-QR.png';
+ a.click();
+}
+</script>
+</body>
+</html>
