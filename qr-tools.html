@@ -159,7 +159,7 @@ function downloadQR(){
  const img=box.querySelector('img');
  let url='';
 
- if(canvas)url=canvas.toDataURL('image/png');
+ if(canvas){const p=document.createElement('canvas'),m=40;p.width=canvas.width+m*2;p.height=canvas.height+m*2;const c=p.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,p.width,p.height);c.drawImage(canvas,m,m);url=p.toDataURL('image/png');}
  else if(img)url=img.src;
  else return;
 
