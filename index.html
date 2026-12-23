@@ -152,6 +152,120 @@
       .hero { padding: 55px 18px 45px; }
       .section { padding: 40px 17px; }
     }
+
+/* PREMIUM SMARTTOOLS DESIGN */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f7fc;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(20, 30, 70, 0.06);
+}
+
+.logo {
+  letter-spacing: -0.7px;
+}
+
+nav a {
+  transition: color 0.25s ease;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #5145d9;
+}
+
+.hero {
+  padding-top: 90px;
+  padding-bottom: 75px;
+  background: linear-gradient(135deg, #eeedff, #f8f6ff, #e9f7ff);
+}
+
+.tag {
+  letter-spacing: 0.6px;
+  box-shadow: 0 5px 20px rgba(81, 69, 217, 0.08);
+}
+
+h1 {
+  letter-spacing: -1.5px;
+}
+
+.search input {
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(30, 40, 80, 0.06);
+  transition: 0.25s ease;
+}
+
+.search input:focus {
+  border-color: #5145d9;
+  box-shadow: 0 0 0 4px rgba(81, 69, 217, 0.12);
+}
+
+.section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.tool {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(25, 35, 70, 0.035);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tool button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #5145d9, #7048e8);
+  transition: 0.25s ease;
+}
+
+.tool button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(81, 69, 217, 0.25);
+}
+
+footer {
+  padding: 50px 20px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 65px;
+    padding-bottom: 55px;
+  }
+
+  .tool {
+    min-height: 225px;
+  }
+
+  .section h2 {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+    }  
   </style>
 </head>
 <body>
@@ -260,3 +374,4 @@
 
 </body>
 </html>
+
