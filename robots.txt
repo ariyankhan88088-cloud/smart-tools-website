@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ariyankhan88088-cloud.github.io/smart-tools-website/sitemap.xml
